@@ -140,8 +140,8 @@ fn parse_history(input: &str) -> Result<History<Transaction>, String> {
             .map(|(function, key, argument)| micro_op(&function, key, &argument))
             .collect::<Result<Vec<_>, _>>()
             .map_err(at)?;
-        let op = Op::new(line.index, Pid(line.process), op_type, Txn(micro_ops))
-            .at_millis(line.time_ms);
+        let op =
+            Op::new(line.index, Pid(line.process), op_type, Txn(micro_ops)).at_millis(line.time_ms);
         history.push(op).map_err(|e| at(e.to_string()))?;
     }
     Ok(history)
@@ -318,7 +318,9 @@ impl<'a> Report<'a> {
             .result
             .anomalies
             .iter()
-            .map(|anomaly| json!({"name": anomaly.name(), "detail": self.describe_anomaly(anomaly)}))
+            .map(
+                |anomaly| json!({"name": anomaly.name(), "detail": self.describe_anomaly(anomaly)}),
+            )
             .collect();
         let cycles: Vec<Value> = self
             .result
